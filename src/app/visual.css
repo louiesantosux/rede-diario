@@ -1,0 +1,361 @@
+/* =====================================================================
+   Visual novo (2026): cartões com borda, botões em pílula, navegação no
+   topo no computador e embaixo no celular. Carregado depois de globals.css,
+   sobrescreve só a aparência; a estrutura das telas continua a mesma.
+   As cores vêm de themes.css. O Meu espaço (.space) tem estilos próprios.
+   ===================================================================== */
+
+:root {
+  --font-ui: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --bw: 3px;
+  --nav-h: 60px;
+}
+[data-font='atkinson'] {
+  --font-ui: var(--font-atkinson), system-ui, sans-serif;
+  --font-display: var(--font-atkinson), system-ui, sans-serif;
+}
+
+/* ---------- Fundo ---------- */
+[data-theme='noite'] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 140px, #cfd8ff, transparent),
+    radial-gradient(1.5px 1.5px at 170px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 240px 190px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 230px, #9fb0ff, transparent);
+  background-size: 280px 260px;
+  background-attachment: fixed;
+}
+[data-theme='noite'][data-reduce-transparency='true'] body {
+  background-image: none;
+}
+
+/* ---------- Janelas viram cartões com borda ---------- */
+.window {
+  padding: 0;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 10px 30px var(--shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.window::before {
+  display: none;
+}
+.window__titlebar {
+  min-height: 0;
+  padding: var(--space-4) var(--space-4) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.window__titlebar h1 {
+  font-size: 1.6rem;
+}
+.window__icon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+.window__body {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.card {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+fieldset {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Campos ---------- */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='datetime-local'],
+input[type='search'],
+input[type='url'],
+select,
+textarea {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  min-height: 48px;
+  box-shadow: none;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  box-shadow: 0 0 0 4px var(--glow);
+}
+
+/* ---------- Botões em pílula, sem brilho ---------- */
+.btn {
+  min-height: 46px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  box-shadow: none;
+  font-weight: 700;
+}
+.btn--primary {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.btn:hover,
+.btn--primary:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
+.notice {
+  border-radius: var(--radius-sm);
+  border-width: 2px;
+  border-left-width: 6px;
+}
+
+/* =====================================================================
+   Navegação
+   ===================================================================== */
+.taskbar {
+  background: var(--titlebar-to);
+  box-shadow: 0 -2px 12px var(--shadow);
+}
+.taskbar__brand {
+  display: none !important;
+}
+.taskbar__item:hover {
+  background: none;
+  box-shadow: none;
+  border-color: var(--titlebar-text);
+}
+.taskbar__item[aria-current='page'] {
+  background: none;
+  box-shadow: none;
+  border-color: transparent;
+  color: var(--titlebar-text);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.taskbar__item[aria-current='page'] svg {
+  color: var(--titlebar-text);
+}
+.taskbar__orb {
+  border: 3px solid var(--titlebar-to);
+  background: var(--titlebar-text);
+  color: var(--titlebar-to);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+.taskbar__orb:hover,
+.taskbar__orb[aria-current='page'] {
+  box-shadow: 0 0 0 3px var(--titlebar-text);
+}
+.taskbar__orb-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Computador: barra no topo */
+@media (min-width: 900px) {
+  :root {
+    --taskbar-h: 0px;
+  }
+  body:has(.taskbar) {
+    padding-top: var(--nav-h);
+  }
+  .taskbar {
+    inset: 0 0 auto 0;
+    height: calc(var(--nav-h) + var(--safe-top));
+    padding: var(--safe-top) var(--space-4) 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .taskbar ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    width: min(100%, 1240px);
+    margin: 0 auto;
+  }
+  .taskbar li {
+    flex: none;
+    padding: 0;
+    height: auto;
+  }
+  .taskbar__brand {
+    display: block !important;
+    margin-right: auto;
+  }
+  .taskbar__brand a {
+    color: var(--titlebar-text);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .taskbar__item {
+    flex-direction: row;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .taskbar__item span {
+    font-family: inherit;
+    letter-spacing: 0.04em;
+  }
+  .taskbar__item svg {
+    width: 18px;
+    height: 18px;
+  }
+  .taskbar__orb-slot {
+    order: 10;
+    margin-left: var(--space-2);
+  }
+  .taskbar__orb {
+    width: auto;
+    height: 42px;
+    margin: 0;
+    padding: 0 18px 0 14px;
+    display: inline-flex;
+    gap: 6px;
+    border-radius: 999px;
+    border: 0;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .taskbar__orb svg {
+    width: 18px;
+    height: 18px;
+  }
+  .taskbar__orb-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+  .page {
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+}
+
+/* =====================================================================
+   Telas de entrada (login, cadastro, recuperar senha)
+   ===================================================================== */
+.auth-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--space-5) + var(--safe-top)) 16px calc(var(--space-5) + var(--safe-bottom));
+}
+.auth-card {
+  width: min(100%, 1000px);
+  display: flex;
+  flex-wrap: wrap;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px var(--shadow);
+  background: var(--surface);
+}
+.auth-side {
+  flex: 1 1 min(340px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: clamp(24px, 5vw, 44px) clamp(20px, 5vw, 40px);
+  background: var(--titlebar-to);
+  color: var(--titlebar-text);
+}
+.auth-side__brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.auth-side__tagline {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.auth-side__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.auth-side__points li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.auth-side__points svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.auth-main {
+  flex: 1 1 min(400px, 100%);
+  min-width: 0;
+  display: flex;
+}
+.auth-main .page,
+.auth-main .page--narrow {
+  width: 100%;
+  margin: 0;
+}
+.auth-main .window {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: 100%;
+}
+@media (max-width: 720px) {
+  .auth-side {
+    gap: var(--space-2);
+  }
+  .auth-side__points {
+    display: none;
+  }
+}

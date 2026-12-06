@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon, type IconName } from './Icon';
+import { APP_NAME } from '@/lib/config';
 
 type Item = { href: string; label: string; icon: IconName; also?: string[] };
 
@@ -19,7 +20,7 @@ const RIGHT: Item[] = [
 const isActive = (pathname: string, item: Item) =>
   [item.href, ...(item.also ?? [])].some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
-/** Barra de tarefas inspirada no Windows 7: navegação fixa, sem contadores. */
+/** Navegação principal: no topo no computador e embaixo no celular, sem contadores. */
 export function Taskbar() {
   const pathname = usePathname();
 
@@ -39,6 +40,9 @@ export function Taskbar() {
   return (
     <nav className="taskbar" aria-label="Navegação principal">
       <ul>
+        <li className="taskbar__brand">
+          <Link href="/inicio">{APP_NAME}</Link>
+        </li>
         {LEFT.map(renderItem)}
         <li className="taskbar__orb-slot">
           <Link
@@ -47,7 +51,7 @@ export function Taskbar() {
             aria-current={pathname.startsWith('/criar') ? 'page' : undefined}
           >
             <Icon name="plus" />
-            <span className="sr-only">Criar</span>
+            <span className="taskbar__orb-label">Criar</span>
           </Link>
         </li>
         {RIGHT.map(renderItem)}

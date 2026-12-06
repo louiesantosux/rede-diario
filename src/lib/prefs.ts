@@ -1,6 +1,6 @@
 import { UI_PREFS_KEY, applyUiPrefs, reapplyStoredUi } from './uiPrefs';
 
-export type ThemeId = 'auto' | 'aero-claro' | 'aero-escuro' | 'papel' | 'alto-contraste';
+export type ThemeId = 'auto' | 'noite' | 'aero-claro' | 'aero-escuro' | 'papel' | 'alto-contraste';
 
 export type A11yPrefs = {
   theme: ThemeId;
@@ -13,7 +13,7 @@ export type A11yPrefs = {
 };
 
 export const DEFAULT_PREFS: A11yPrefs = {
-  theme: 'auto',
+  theme: 'noite',
   fontScale: 1,
   lineSpacing: 'normal',
   font: 'sistema',
@@ -25,6 +25,7 @@ export const DEFAULT_PREFS: A11yPrefs = {
 export const PREFS_KEY = 'a11y-prefs';
 
 export const THEME_OPTIONS: { id: ThemeId; label: string }[] = [
+  { id: 'noite', label: 'Noite estrelada (padrão)' },
   { id: 'auto', label: 'Automático (segue o sistema)' },
   { id: 'aero-claro', label: 'Aero Claro' },
   { id: 'aero-escuro', label: 'Aero Escuro' },

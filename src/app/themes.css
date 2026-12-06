@@ -1,5 +1,33 @@
 /* Arquivo gerado por scripts/build-themes.mjs — não editar à mão. */
 
+[data-theme='noite'] {
+  color-scheme: dark;
+  --bg: #05070d;
+  --bg2: #141a2e;
+  --surface: #1b2236;
+  --surface-alt: #3b4660;
+  --text: #ffffff;
+  --text-muted: #d5dae6;
+  --border: #c1c4ce;
+  --accent: #dce6ff;
+  --accent-deep: #c9d6f5;
+  --on-accent: #10131a;
+  --titlebar-from: #000000;
+  --titlebar-to: #000000;
+  --titlebar-text: #ffffff;
+  --titlebar-shine: rgba(255, 255, 255, 0);
+  --btn-shine: rgba(255, 255, 255, 0);
+  --focus: #7cc4ff;
+  --danger: #ffb4ab;
+  --success: #a6e3b5;
+  --glass: rgba(27, 34, 54, 0.94);
+  --glass-edge: rgba(255, 255, 255, 0);
+  --glow: rgba(124, 196, 255, 0.35);
+  --beam: rgba(0, 0, 0, 0);
+  --wall-glow: rgba(0, 0, 0, 0);
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+
 :root,
 [data-theme='aero-claro'] {
   color-scheme: light;

@@ -1,15 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import { Atkinson_Hyperlegible } from 'next/font/google';
+import { Atkinson_Hyperlegible, Inter } from 'next/font/google';
 import { APP_NAME } from '@/lib/config';
 import { PREFS_BOOT_SCRIPT } from '@/lib/prefs';
 import { ThemeColorSync } from '@/components/ThemeColorSync';
 import './themes.css';
 import './globals.css';
+import './visual.css';
 
 const atkinson = Atkinson_Hyperlegible({
   subsets: ['latin'],
   weight: ['400', '700'],
   variable: '--font-atkinson',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -28,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={atkinson.variable} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${atkinson.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFS_BOOT_SCRIPT }} />
       </head>

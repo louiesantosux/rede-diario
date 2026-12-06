@@ -28,7 +28,7 @@ export const DEFAULT_UI: UiPrefs = {
 };
 
 export const UI_FONTS: { id: UiFont; label: string; stack: string }[] = [
-  { id: 'padrao', label: 'Padrão (Segoe, Windows 7)', stack: '' },
+  { id: 'padrao', label: 'Padrão (Inter)', stack: '' },
   { id: 'serifa', label: 'Serifa (livro)', stack: "Georgia, 'Times New Roman', serif" },
   { id: 'arredondada', label: 'Arredondada (Y2K)', stack: "'Trebuchet MS', 'Arial Rounded MT Bold', 'Varela Round', system-ui, sans-serif" },
   { id: 'retro', label: 'Retrô (Verdana, anos 2000)', stack: 'Verdana, Tahoma, Geneva, sans-serif' },
