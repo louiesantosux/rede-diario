@@ -359,3 +359,17 @@ textarea:focus-visible {
     display: none;
   }
 }
+
+/* Página inicial pública (index) */
+.auth-main--landing {
+  align-items: center;
+  padding: clamp(24px, 5vw, 44px) clamp(20px, 5vw, 40px);
+}
+.auth-landing h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1.15;
+}
+.auth-landing .row {
+  margin-top: var(--space-2);
+}
